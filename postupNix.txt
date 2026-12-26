@@ -1,0 +1,63 @@
+# YogaFanMonitor – kompilácia vo VS Code (NixOS)
+
+## 1. Otvor projekt vo VS Code
+
+V termináli:
+
+```fish
+cd ~/Projects/cpp/YogaFanMonitor
+code .
+```
+
+## 2. Otvor integrovaný terminál vo VS Code
+
+Klávesová skratka:
+
+`Ctrl + Shift + P`
+
+Vyhľadaj:
+
+`Terminal: Create New Terminal`
+
+## 3. Aktivuj Nix vývojové prostredie
+
+```fish
+nix develop ~/Projects/cpp
+```
+
+Tým sa aktivujú potrebné nástroje:
+- GCC – C++ kompilátor
+- GDB – debugger
+- CMake – systém zostavovania
+- Qt 6 – grafické knižnice
+
+## 4. Prvá kompilácia projektu
+
+```fish
+cmake -S . -B build
+cmake --build build
+```
+
+## 5. Spustenie aplikácie
+
+```fish
+./build/YogaFanMonitor
+```
+
+## 6. Každá ďalšia kompilácia
+
+Po zmene zdrojového kódu stačí:
+
+```fish
+cmake --build build
+./build/YogaFanMonitor
+```
+
+## Užitočné informácie
+
+- `cmake -S . -B build` – nakonfiguruje projekt a vytvorí build priečinok.
+- `cmake --build build` – skompiluje aplikáciu.
+- `./build/YogaFanMonitor` – spustí aplikáciu.
+- `nix develop ~/Projects/cpp` – aktivuje naše spoločné C++ a Qt vývojové prostredie.
+
+**Dôležité:** Pred kompiláciou musí byť aktivované Nix vývojové prostredie (`nix develop`).

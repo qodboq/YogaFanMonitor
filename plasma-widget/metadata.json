@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "com.erik.yogafanmonitor",
+        "Name": "Yoga Fan Monitor",
+        "Description": "Monitor Lenovo Yoga fan speeds",
+        "Icon": "fan",
+        "Version": "1.0",
+        "License": "GPL-3.0-or-later",
+        "Category": "System Information"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "Plasma/Applet"
+}
