@@ -5,12 +5,13 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QProgressBar>
-
+#include <QIcon>
 #include "FanMonitor.h"
 
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
+    app.setWindowIcon(QIcon("plasma-widget/contents/icon.png"));
 
     QWidget window;
     window.setWindowTitle("Yoga Fan Monitor");

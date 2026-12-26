@@ -3,7 +3,7 @@
         "Id": "com.erik.yogafanmonitor",
         "Name": "Yoga Fan Monitor",
         "Description": "Monitor Lenovo Yoga fan speeds",
-        "Icon": "fan",
+        "Icon": "/icon.png",
         "Version": "1.0",
         "License": "GPL-3.0-or-later",
         "Category": "System Information"
