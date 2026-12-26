@@ -33,9 +33,9 @@ target_link_libraries(YogaFanMonitor PRIVATE
 
 # QML modul pre Plasma widget
 qt_add_qml_module(FanMonitorModule
-    URI Erik.FanMonitor
+    URI YogaFanMonitor.FanMonitor
     VERSION 1.0
-    OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/qml/Erik/FanMonitor"
+    OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/qml/YogaFanMonitor/FanMonitor"
     SOURCES
         src/FanReader.cpp
         src/FanMonitor.cpp
@@ -44,7 +44,8 @@ qt_add_qml_module(FanMonitorModule
 )
 
 set_target_properties(FanMonitorModuleplugin PROPERTIES
-    BUILD_RPATH "$ORIGIN"
+    BUILD_RPATH_USE_ORIGIN TRUE
+    BUILD_WITH_INSTALL_RPATH TRUE
     INSTALL_RPATH "$ORIGIN"
 )
 

@@ -1,8 +1,8 @@
-module Erik.FanMonitor
+module YogaFanMonitor.FanMonitor
 export 1.0
 linktarget FanMonitorModuleplugin
 optional plugin FanMonitorModuleplugin
-classname Erik_FanMonitorPlugin
+classname YogaFanMonitor_FanMonitorPlugin
 typeinfo FanMonitorModule.qmltypes
-prefer :/qt/qml/Erik/FanMonitor/
+prefer :/qt/qml/YogaFanMonitor/FanMonitor/
 

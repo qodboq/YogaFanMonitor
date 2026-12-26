@@ -114,25 +114,50 @@ Run:
 ./build/YogaFanMonitor
 ```
 
-## Install KDE Plasma Widget
+## Build and Package KDE Plasma Widget
 
-After building the project, copy the QML module libraries into the widget:
+The KDE Plasma widget requires the native QML module to be built and copied into the widget package.
+
+### Build the QML module
+
+From the project root:
 
 ```bash
-cp build/qml/Erik/FanMonitor/* plasma-widget/contents/lib/Erik/FanMonitor/
-cp build/libFanMonitorModule.so plasma-widget/contents/lib/Erik/FanMonitor/
+cmake -S . -B build
+cmake --build build
 ```
 
-Install the widget:
+Copy the generated QML module files and shared library:
 
 ```bash
-kpackagetool6 --type Plasma/Applet --install ./plasma-widget
+mkdir -p plasma-widget/contents/lib/YogaFanMonitor/FanMonitor
+
+cp build/qml/YogaFanMonitor/FanMonitor/* plasma-widget/contents/lib/YogaFanMonitor/FanMonitor/
+cp build/libFanMonitorModule.so plasma-widget/contents/lib/YogaFanMonitor/FanMonitor/
+```
+
+### Create the .plasmoid package
+
+Install `zip` using your distribution's package manager, then run:
+
+```bash
+cd plasma-widget
+zip -r ../YogaFanMonitor.plasmoid .
+cd ..
+```
+
+This creates `YogaFanMonitor.plasmoid` in the project root.
+
+### Install the widget
+
+```bash
+kpackagetool6 --type Plasma/Applet --install ./YogaFanMonitor.plasmoid
 ```
 
 To update an existing installation:
 
 ```bash
-kpackagetool6 --type Plasma/Applet --upgrade ./plasma-widget
+kpackagetool6 --type Plasma/Applet --upgrade ./YogaFanMonitor.plasmoid
 ```
 
 Restart Plasma Shell if necessary:
@@ -140,6 +165,8 @@ Restart Plasma Shell if necessary:
 ```bash
 systemctl --user restart plasma-plasmashell.service
 ```
+
+**Note:** The package contains native shared libraries (`.so`). They must be compatible with the target system's Qt version, architecture and runtime dependencies. A package built on one Linux distribution may not work on another without rebuilding the QML module.
 
 ## Project Status
 

@@ -1,6 +1,0 @@
-<RCC>
-  <qresource prefix="/">
-    <file alias="/qt/qml/Erik/FanMonitor">/home/erik/Projects/cpp/YogaFanMonitor/build/qml/Erik/FanMonitor</file>
-
-  </qresource>
-</RCC>

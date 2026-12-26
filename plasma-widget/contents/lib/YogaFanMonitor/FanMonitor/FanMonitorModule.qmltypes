@@ -12,7 +12,7 @@ Module {
         name: "FanMonitor"
         accessSemantics: "reference"
         prototype: "QObject"
-        exports: ["Erik.FanMonitor/FanMonitor 1.0"]
+        exports: ["YogaFanMonitor.FanMonitor/FanMonitor 1.0"]
         exportMetaObjectRevisions: [256]
         Property {
             name: "fan1Rpm"

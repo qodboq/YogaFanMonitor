@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import QtQuick.Controls
-import "../lib/Erik/FanMonitor"
+import "../lib/YogaFanMonitor/FanMonitor"
 
 PlasmoidItem {
     implicitWidth: 280
